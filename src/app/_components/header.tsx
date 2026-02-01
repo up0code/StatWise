@@ -204,8 +204,8 @@ export default function Header() {
                     <span className="sr-only">{t('toggleMenu')}</span>
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="left">
-                  <SheetHeader>
+                <SheetContent side="left" className="flex flex-col p-0">
+                  <SheetHeader className="p-6 border-b">
                     <SheetTitle>
                         <Link href="/" className="flex items-center space-x-2">
                           <LineChart className="h-6 w-6" />
@@ -213,8 +213,8 @@ export default function Header() {
                         </Link>
                     </SheetTitle>
                   </SheetHeader>
-                  <div className="flex flex-col h-full py-4">
-                    <nav className="flex flex-col gap-4 mb-auto">
+                  <nav className="flex-1 overflow-y-auto p-6">
+                    <div className="flex flex-col gap-4">
                       {navLinks.map((link) => (
                         <Link
                           key={link.href}
@@ -225,13 +225,13 @@ export default function Header() {
                           {t(link.labelKey)}
                         </Link>
                       ))}
-                    </nav>
-                      {!loading && !user && (
-                      <div className="flex flex-col gap-2 mt-4">
-                        <Button variant="outline" onClick={() => { handleLoginClick(); setMobileMenuOpen(false); }}>{t('login')}</Button>
-                      </div>
-                    )}
-                  </div>
+                    </div>
+                  </nav>
+                    {!loading && !user && (
+                    <div className="border-t p-6">
+                      <Button variant="outline" className="w-full" onClick={() => { handleLoginClick(); setMobileMenuOpen(false); }}>{t('login')}</Button>
+                    </div>
+                  )}
                 </SheetContent>
               </Sheet>
             </div>
