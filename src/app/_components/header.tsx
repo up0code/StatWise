@@ -98,8 +98,8 @@ export default function Header() {
               <LineChart className="h-6 w-6" />
               <span className="inline-block font-bold">StatWise</span>
             </Link>
-            <nav className="hidden items-center gap-6 md:flex">
-              {navLinks.slice(0, 3).map((link) => (
+            <nav className="hidden flex-wrap items-center gap-x-6 gap-y-2 md:flex">
+              {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href.startsWith('/#') ? `/${link.href}` : link.href}
@@ -108,19 +108,6 @@ export default function Header() {
                   {t(link.labelKey)}
                 </Link>
               ))}
-               <DropdownMenu>
-                <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground focus:outline-none">
-                  {t('more')}
-                  <ChevronDown className="h-4 w-4" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start">
-                  {navLinks.slice(3).map((link) => (
-                    <DropdownMenuItem key={link.href} asChild>
-                       <Link href={link.href.startsWith('/#') ? `/${link.href}` : link.href}>{t(link.labelKey)}</Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
             </nav>
           </div>
 
