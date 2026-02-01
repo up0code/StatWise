@@ -1,3 +1,5 @@
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -5,6 +7,87 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAppearance } from "@/context/appearance-context";
+import { useToast } from "@/hooks/use-toast";
+
+function AppearanceSettings() {
+    const { appearance, setAppearance, resetAppearance } = useAppearance();
+    const { toast } = useToast();
+
+    const handleColorChange = (colorName: keyof typeof appearance.colors, value: string) => {
+        setAppearance({
+            ...appearance,
+            colors: {
+                ...appearance.colors,
+                [colorName]: value,
+            },
+        });
+    };
+
+    const handleFontSizeChange = (value: 'small' | 'normal' | 'large') => {
+        setAppearance({
+            ...appearance,
+            fontSize: value,
+        });
+    };
+    
+    const handleSave = () => {
+        toast({
+            title: "Appearance Saved",
+            description: "Your new appearance settings have been saved.",
+        });
+    }
+
+    const handleReset = () => {
+        resetAppearance();
+        toast({
+            title: "Appearance Reset",
+            description: "Appearance has been reset to default.",
+        });
+    }
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Appearance</CardTitle>
+                <CardDescription>
+                    Customize the look and feel of your website. Custom colors only apply to the light theme.
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="space-y-2">
+                    <Label>Primary Color (HSL)</Label>
+                    <Input value={appearance.colors.primary} onChange={(e) => handleColorChange('primary', e.target.value)} placeholder="e.g., 210 29% 24%" />
+                </div>
+                <div className="space-y-2">
+                    <Label>Secondary Color (HSL)</Label>
+                    <Input value={appearance.colors.secondary} onChange={(e) => handleColorChange('secondary', e.target.value)} placeholder="e.g., 204 64% 53%" />
+                </div>
+                <div className="space-y-2">
+                    <Label>Background Color (HSL)</Label>
+                    <Input value={appearance.colors.background} onChange={(e) => handleColorChange('background', e.target.value)} placeholder="e.g., 220 17% 95%" />
+                </div>
+                <div className="space-y-2">
+                    <Label>Global Font Size</Label>
+                    <Select value={appearance.fontSize} onValueChange={(v) => handleFontSizeChange(v as any)}>
+                        <SelectTrigger>
+                            <SelectValue placeholder="Select a size" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="small">Small</SelectItem>
+                            <SelectItem value="normal">Normal</SelectItem>
+                            <SelectItem value="large">Large</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+            </CardContent>
+            <CardFooter className="gap-2">
+                <Button variant="secondary" onClick={handleSave}>Save Changes</Button>
+                <Button variant="outline" onClick={handleReset}>Reset to Defaults</Button>
+            </CardFooter>
+        </Card>
+    );
+}
 
 export default function SystemSettings() {
     return (
@@ -14,8 +97,9 @@ export default function SystemSettings() {
             </div>
 
             <Tabs defaultValue="general">
-                <TabsList className="grid w-full grid-cols-3 mb-6">
+                <TabsList className="grid w-full grid-cols-4 mb-6">
                     <TabsTrigger value="general">General</TabsTrigger>
+                    <TabsTrigger value="appearance">Appearance</TabsTrigger>
                     <TabsTrigger value="api">API & Integrations</TabsTrigger>
                     <TabsTrigger value="advanced">Advanced</TabsTrigger>
                 </TabsList>
@@ -52,6 +136,9 @@ export default function SystemSettings() {
                             <Button variant="secondary">Save General Settings</Button>
                         </CardFooter>
                     </Card>
+                </TabsContent>
+                <TabsContent value="appearance">
+                    <AppearanceSettings />
                 </TabsContent>
                 <TabsContent value="api">
                     <Card>
