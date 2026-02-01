@@ -177,9 +177,11 @@ export default function Header() {
                        <span>{t('settings')}</span>
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Book className="mr-2 h-4 w-4" />
-                    <span>{t('myCourses')}</span>
+                  <DropdownMenuItem asChild>
+                    <Link href="/my-courses">
+                      <Book className="mr-2 h-4 w-4" />
+                      <span>{t('myCourses')}</span>
+                    </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={logout}>

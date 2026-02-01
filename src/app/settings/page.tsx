@@ -1,4 +1,5 @@
 import Header from "@/app/_components/header";
+import Footer from "@/app/_components/footer";
 import SettingsForm from "./_components/settings-form";
 
 export default function SettingsPage() {
@@ -13,6 +14,7 @@ export default function SettingsPage() {
             <SettingsForm />
         </div>
       </main>
+      <Footer />
     </div>
   );
 }
