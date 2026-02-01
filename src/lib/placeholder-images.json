@@ -1,0 +1,16 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A dashboard with various charts and graphs.",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+      "imageHint": "data visualization"
+    },
+    {
+      "id": "what-is",
+      "description": "A person working on statistical calculations on paper with a calculator and laptop.",
+      "imageUrl": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1611&q=80",
+      "imageHint": "data analysis"
+    }
+  ]
+}
