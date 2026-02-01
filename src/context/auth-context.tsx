@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { useToast } from "@/hooks/use-toast";
+import { useRouter } from 'next/navigation';
 
 interface User {
   name: string;
@@ -29,6 +30,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isAuthDialogOpen, setAuthDialogOpen] = useState(false);
   const [authDialogTab, setAuthDialogTab] = useState<'login' | 'signup'>('login');
   const { toast } = useToast();
+  const router = useRouter();
 
   useEffect(() => {
     const storedUser = localStorage.getItem('statwiseUser');
@@ -86,6 +88,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       title: "Logged Out",
       description: "You have been successfully logged out.",
     });
+    router.push('/');
+    router.refresh();
   };
 
   const signup = (email: string, name: string, role: string) => {
@@ -103,6 +107,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     allUsers.push(newUser);
     localStorage.setItem('statwiseUsers', JSON.stringify(allUsers));
     login(email, role, name);
+    router.push('/');
+    router.refresh();
   };
 
   return (
