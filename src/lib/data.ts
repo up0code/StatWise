@@ -56,12 +56,12 @@ export const statisticalProcess = [
 ];
 
 export const toolsAndTechniques = [
-    { icon: SlidersHorizontal, nameKey: "data.tool.1" },
-    { icon: Waypoints, nameKey: "data.tool.2" },
-    { icon: BrainCircuit, nameKey: "data.tool.3" },
-    { icon: Blocks, nameKey: "data.tool.4" },
-    { icon: PieChart, nameKey: "data.tool.5" },
-    { icon: Database, nameKey: "data.tool.6" },
+    { icon: SlidersHorizontal, nameKey: "data.tool.1", href: "/#visualization" },
+    { icon: Waypoints, nameKey: "data.tool.2", href: "/#calculator" },
+    { icon: BrainCircuit, nameKey: "data.tool.3", href: "/#learning-path" },
+    { icon: Blocks, nameKey: "data.tool.4", href: "/#process" },
+    { icon: PieChart, nameKey: "data.tool.5", href: "/#visualization" },
+    { icon: Database, nameKey: "data.tool.6", href: "/#resources" },
 ];
 
 export const caseStudies = {
