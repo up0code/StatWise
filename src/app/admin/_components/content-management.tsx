@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -12,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAdminSearch } from "@/context/admin-search-context";
+import { PlaceHolderImages, type ImagePlaceholder } from "@/lib/placeholder-images";
 
 const initialContentPages = [
     { id: 'hero', title: 'Hero Section', lastModified: '2024-07-28' },
@@ -30,12 +32,27 @@ export default function ContentManagement() {
     const [pageContent, setPageContent] = useState("");
     const { searchTerm } = useAdminSearch();
 
+    const [images, setImages] = useState<ImagePlaceholder[]>(PlaceHolderImages);
+    const [isEditImageOpen, setEditImageOpen] = useState(false);
+    const [selectedImage, setSelectedImage] = useState<ImagePlaceholder | null>(null);
+    const [imageUrl, setImageUrl] = useState("");
+    const [imageDescription, setImageDescription] = useState("");
+    const [imageHint, setImageHint] = useState("");
+
     const filteredPages = useMemo(() => {
         if (!searchTerm) return pages;
         return pages.filter(page =>
             page.title.toLowerCase().includes(searchTerm.toLowerCase())
         );
     }, [searchTerm, pages]);
+
+    const filteredImages = useMemo(() => {
+        if (!searchTerm) return images;
+        return images.filter(image =>
+            image.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            image.description.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    }, [searchTerm, images]);
 
     const handleCreate = () => {
         setSelectedPage(null);
@@ -69,6 +86,25 @@ export default function ContentManagement() {
             setPages([...pages, { id: `${Date.now()}`, title: pageTitle, lastModified: today }]);
         }
         setEditOpen(false);
+    };
+    
+    const handleEditImage = (image: ImagePlaceholder) => {
+        setSelectedImage(image);
+        setImageUrl(image.imageUrl);
+        setImageDescription(image.description);
+        setImageHint(image.imageHint);
+        setEditImageOpen(true);
+    };
+
+    const handleSaveImage = () => {
+        if (selectedImage) {
+            setImages(images.map(img => 
+                img.id === selectedImage.id 
+                ? { ...img, imageUrl, description: imageDescription, imageHint } 
+                : img
+            ));
+        }
+        setEditImageOpen(false);
     };
 
     return (
@@ -120,6 +156,39 @@ export default function ContentManagement() {
                     </Table>
                 </CardContent>
             </Card>
+            
+            <Card className="mt-6">
+                <CardHeader>
+                    <CardTitle>Image Management</CardTitle>
+                    <CardDescription>Edit the images used on your website.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                   <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead className="w-[100px]">Preview</TableHead>
+                                <TableHead>ID</TableHead>
+                                <TableHead>Description</TableHead>
+                                <TableHead className="text-right">Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {filteredImages.map((image) => (
+                                <TableRow key={image.id}>
+                                    <TableCell>
+                                        <Image src={image.imageUrl} alt={image.description} width={80} height={50} className="rounded-md object-cover aspect-[1.6]" />
+                                    </TableCell>
+                                    <TableCell className="font-mono">{image.id}</TableCell>
+                                    <TableCell>{image.description}</TableCell>
+                                    <TableCell className="text-right">
+                                        <Button variant="outline" size="sm" onClick={() => handleEditImage(image)}>Edit</Button>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
 
             <Dialog open={isEditOpen} onOpenChange={setEditOpen}>
                 <DialogContent>
@@ -157,6 +226,35 @@ export default function ContentManagement() {
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+            
+            <Dialog open={isEditImageOpen} onOpenChange={setEditImageOpen}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Edit Image</DialogTitle>
+                        <DialogDescription>
+                            Update the URL and description for the image with ID: <span className="font-mono">{selectedImage?.id}</span>. This change is for preview only and will not be saved permanently.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-4 py-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="image-url">Image URL</Label>
+                            <Input id="image-url" value={imageUrl} onChange={e => setImageUrl(e.target.value)} />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="image-description">Description</Label>
+                            <Textarea id="image-description" value={imageDescription} onChange={e => setImageDescription(e.target.value)} rows={3} />
+                        </div>
+                         <div className="space-y-2">
+                            <Label htmlFor="image-hint">AI Hint</Label>
+                            <Input id="image-hint" value={imageHint} onChange={e => setImageHint(e.target.value)} />
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <Button variant="outline" onClick={() => setEditImageOpen(false)}>Cancel</Button>
+                        <Button onClick={handleSaveImage}>Save Preview</Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </div>
     );
 }
